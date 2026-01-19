@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congratulations with the end of Your previous semester </title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7efe8;
+      --paper: #fffaf4;
+      --accent: #c86b85;
+      --ink: #3a2e2a;
+      --shadow: rgba(0,0,0,0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f3e7dc, var(--bg));
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Envelope */
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #e9d5c7;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px var(--shadow);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope:hover { transform: translateY(-4px); }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #efd9cc, #e3c1ae);
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      transform-origin: top;
+      transition: transform 0.8s ease;
+      z-index: 3;
+    }
+
+    .seal {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      border-radius: 50%;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 6px 12px var(--shadow);
+    }
+
+    .letter {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      top: 12px;
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 24px 20px;
+      box-shadow: inset 0 0 0 1px #f0e2d7;
+      transform: translateY(120%);
+      transition: transform 0.9s ease;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .letter h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .letter p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0 0 14px 0;
+    }
+
+    .signature {
+      margin-top: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+
+    /* Open state */
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .letter {
+      transform: translateY(0);
+    }
+
+    /* Hint */
+    .hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 16px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0.6; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="seal" id="seal">❤</div>
+      <div class="letter">
+        <h1>Congrats by ending your previous semester Жан 💖</h1>
+        <p>
+          
+        </p>
+        <p>
+          My deepest congratulations on successfully completing your previous semester!<br>
+           Your hard work, dedication, and perseverance have truly paid off, and I couldn't be prouder of your achievements.<br>
+           As you celebrate this accomplishment, remember that it is just the beginning of many more successes to come.<br>
+           Keep striving for greatness, and may your future be filled with even more wins and joy.
+        </p>
+        <p>
+         
+        </p>
+        <p>
+         
+        </p>
+        <div class="signature">
+          <br />
+          <strong>Stam</strong>
+        </div>
+      </div>
+    </div>
+    <div class="hint">with my deepest respect and love 💌</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      const seal = document.getElementById('seal');
+      if (seal) {
+        seal.style.opacity = '0';
+        seal.style.transform = 'scale(0.5)';
+        setTimeout(() => seal.remove(), 400);
+      }
+      spawnHearts();
+    });
+
+    function spawnHearts() {
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 2 + 's';
+        heart.style.fontSize = 12 + Math.random() * 14 + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+  </script>
+</body>
+</html>
